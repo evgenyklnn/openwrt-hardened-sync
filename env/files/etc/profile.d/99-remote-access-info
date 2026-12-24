@@ -1,0 +1,9 @@
+if [ ! -s /etc/dropbear/authorized_keys ]; then
+    echo -e "\033[1;31m[WARNING]\033[0m SSH password auth is disabled and SSH keys not found!"
+    echo -e "Add your public key to /etc/dropbear/authorized_keys to access SSH.\n"
+fi
+
+echo -e "\033[1;34m[INFO]\033[0m Web UI (LuCI) is restricted to localhost."
+echo -e "To access it, forward port through SSH:"
+echo -e "ssh -L 8080:localhost:443 root@$(u_host=$(uci get network.lan.ipaddr); echo ${u_host:-192.168.1.1})"
+echo -e "Then open: https://localhost:8080\n"

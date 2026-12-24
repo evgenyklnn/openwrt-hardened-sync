@@ -1,0 +1,3 @@
+config ttyd
+        option interface 'lo'
+        option command '/bin/login'

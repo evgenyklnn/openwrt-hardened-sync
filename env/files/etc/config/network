@@ -1,0 +1,35 @@
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix 'fdca:7668:6b8b::/48'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+#	list ports 'eth0'
+
+config interface 'lan'
+	option device 'eth1'
+	option proto 'static'
+	option ipaddr '192.168.1.254'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+
+config interface 'docker'
+	option device 'docker0'
+	option proto 'none'
+	option auto '0'
+
+config device
+	option type 'bridge'
+	option name 'docker0'
+
+config interface 'wan'
+	option device 'eth0'
+	option proto 'dhcp'
+

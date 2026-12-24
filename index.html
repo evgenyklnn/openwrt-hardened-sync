@@ -1,0 +1,144 @@
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>DBSC prototype</title>
+    <style>
+      :root {
+        --bg-color: #FFE6F8;
+        --text-color: #000000;
+        --title-color: #2800FF;
+        --form-bg: #FFF3FC;
+        --input-bg: #FFFFFF;
+        --input-border: #000000;
+        --shadow-color: #9BE7D8;
+        --table-border: #dddddd;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #121212;
+          --text-color: #e0e0e0;
+          --title-color: #8c7dff;
+          --form-bg: #1e1e1e;
+          --input-bg: #2d2d2d;
+          --input-border: #555555;
+          --shadow-color: #2a5c53;
+          --table-border: #444444;
+        }
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+      }
+      .wrapper {
+        min-height: 87vh;
+        display: grid;
+        place-items: center;
+        margin: 0 1rem;
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        align-items: left;
+        justify-content: left;
+      }
+      p {
+        font-size: 1.25rem;
+      }
+      .title {
+        color: var(--title-color);
+        font-style: normal;
+        font-weight: bold;
+        font-size: 100px;
+        line-height: 105%;
+        margin: 2rem 0 0;
+      }
+      .session-form {
+        background-color: var(--form-bg);
+        padding: 6px;
+        border-radius: 8px;
+        margin: 20px;
+      }
+      .session-form button {
+        margin-top: 8px;
+        margin-bottom: 8px;
+      }
+      button:hover {
+        cursor: pointer;
+        box-shadow: -8px 4px 20px var(--shadow-color);
+      }
+      form {
+        margin: 0.75rem 0;
+      }
+      button,
+      input {
+        font-family: inherit;
+        font-size: 100%;
+        background: var(--input-bg);
+        color: var(--text-color);
+        border: 1px solid var(--input-border);
+        box-sizing: border-box;
+        border-radius: 4px;
+        padding: 0.5rem 1rem;
+      }
+      label {
+        color: var(--text-color);
+        font-weight: bold;
+      }
+      #session-list td, #session-list th {
+        border: 1px solid var(--table-border);
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <div class="content" role="main">
+
+        <h1 class="title">DBSC prototype</h1>
+
+        <div class="session-form">
+          <p>Create a new session</p>
+          <form method="post" action="/internal/StartSessionForm">
+            <table>
+              <tr>
+                <td align="right"><label for="cinclude">Cookie scope include:</label></td>
+                <td><input id="cinclude" name="cinclude" required="required" type="text" value="/trusted" style="text-align:right;"/></td>
+              </tr>
+              <tr>
+                <td align="right"><label for="cexclude">Cookie scope exclude:</label></td>
+                <td><input id="cexclude" name="cexclude" required="required" type="text" value="/untrusted" style="text-align:right;"/></td>
+              </tr>
+              <tr>
+                <td align="right"><label for="authCode">Authorization Code:</label></td>
+                <td><input id="authCode" name="authCode" type="text" value="auth-code-123" style="text-align:right;"/></td>
+              </tr>
+              <tr>
+                <td align="right"><label for="cname">Cookie name:</label></td>
+                <td><input id="cname" name="cname" required="required" type="text" value="cname" style="text-align:right;"/></td>
+              </tr>
+              <tr>
+                <td align="right"><label for="cvalue">Cookie value:</label></td>
+                <td><input id="cvalue" name="cvalue" required="required" type="text" value="cvalue" style="text-align:right;"/></td>
+              </tr>
+              <tr>
+                <td align="right"><label for="cexpire">Cookie expire(in sec):</label></td>
+                <td><input id="cexpire" name="cexpire" required="required" type="number" value=600 style="text-align:right;"/></td>
+              </tr>
+              <tr><td></td><td align="right"><button type="submit">Submit</button></td></tr>
+            </table>
+          </form>
+        </div>
+
+        <div id="session-list" class="session-form">
+	  <p>No sessions</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
